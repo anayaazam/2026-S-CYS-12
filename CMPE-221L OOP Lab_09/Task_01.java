@@ -2,7 +2,7 @@
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
-public class Main {
+public class Task_01 {
     public static void main(String[] args) throws IOException {
         Scanner sc = new Scanner(System.in);
         try (FileWriter file = new FileWriter("Students.csv")) {
