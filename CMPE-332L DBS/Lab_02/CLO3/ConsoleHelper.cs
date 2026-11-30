@@ -12,7 +12,7 @@ namespace Lab2
         public static string ReadLine()
         {
             string line = Console.ReadLine();
-            if (line == null)   // input stream closed (Ctrl+Z / end of piped input): nothing more to read
+            if (line == null)   
                 Environment.Exit(0);
             return line.Trim();
         }
@@ -51,8 +51,7 @@ namespace Lab2
             }
         }
 
-        // Shows the current value in brackets; pressing Enter keeps it.
-        public static string ReadWithDefault(string label, string current, int maxLength)
+      public static string ReadWithDefault(string label, string current, int maxLength)
         {
             while (true)
             {

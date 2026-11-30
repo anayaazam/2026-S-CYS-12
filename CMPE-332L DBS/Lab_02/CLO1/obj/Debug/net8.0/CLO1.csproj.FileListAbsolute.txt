@@ -1,0 +1,15 @@
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/obj/Debug/net8.0/CLO1.GeneratedMSBuildEditorConfig.editorconfig
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/obj/Debug/net8.0/CLO1.AssemblyInfoInputs.cache
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/obj/Debug/net8.0/CLO1.AssemblyInfo.cs
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/obj/Debug/net8.0/CLO1.csproj.CoreCompileInputs.cache
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/obj/Debug/net8.0/CLO1.sourcelink.json
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/bin/Debug/net8.0/CLO1
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/bin/Debug/net8.0/CLO1.deps.json
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/bin/Debug/net8.0/CLO1.runtimeconfig.json
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/bin/Debug/net8.0/CLO1.dll
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/bin/Debug/net8.0/CLO1.pdb
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/obj/Debug/net8.0/CLO1.dll
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/obj/Debug/net8.0/refint/CLO1.dll
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/obj/Debug/net8.0/CLO1.pdb
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/obj/Debug/net8.0/CLO1.genruntimeconfig.cache
+/home/administrator/2026-S-CYS-12/CMPE-332L DBS/Lab_02/CLO1/obj/Debug/net8.0/ref/CLO1.dll

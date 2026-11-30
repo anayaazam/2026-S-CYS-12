@@ -1,5 +1,5 @@
 using System;
-namespace LO1
+namespace CLO1{
     class P1Task5
     {
         public static void Main()

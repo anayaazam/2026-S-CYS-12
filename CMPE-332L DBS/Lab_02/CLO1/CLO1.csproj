@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>CLO1</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- Every P1Task file has its own Main (so each can be compiled on its own); Program.Main is the menu that runs them. -->
+    <StartupObject>CLO1.Program</StartupObject>
+  </PropertyGroup>
+
+</Project>
