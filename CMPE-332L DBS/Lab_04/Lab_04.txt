@@ -53,7 +53,7 @@ INNER JOIN shippers s ON o.shipper_id = s.id;
 
 
 -- QUERY 5: Products Never Ordered
-S
+SELECT
     p.id AS ProductID,
     p.product_name AS ProductName,
     p.category AS CategoryName,

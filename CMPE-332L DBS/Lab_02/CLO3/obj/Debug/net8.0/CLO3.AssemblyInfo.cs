@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CLO3")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+93bbbe40fd9c1d1339fb31c1f9a17c8f953ae1c9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d2fb1b51324a9a5c38dbc345782e3dd4dcaa68fe")]
 [assembly: System.Reflection.AssemblyProductAttribute("CLO3")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CLO3")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

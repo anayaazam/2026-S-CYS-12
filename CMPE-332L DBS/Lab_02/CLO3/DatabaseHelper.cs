@@ -8,9 +8,9 @@ namespace Lab2
     {
         private readonly string serverName = "127.0.0.1";
         private readonly string port = "3306";
-        private readonly string databaseName = "lab_02";
-        private readonly string databaseUser = "travel";
-        private readonly string databasePassword = "travel@92";
+        private readonly string databaseName = "Lab_02";
+        private readonly string databaseUser = "root";
+        private readonly string databasePassword = "!UeT@123";
 
         private DatabaseHelper() { }
 
@@ -31,7 +31,7 @@ namespace Lab2
         public MySqlConnection GetConnection()
         {
             string connectionString =
-                $"server={serverName};port={port};user={databaseUser};database={databaseName};password={databasePassword};";
+                $"server=127.0.0.1;port=3306;user=root;database=Lab_02;password=!UeT@123;";
             var connection = new MySqlConnection(connectionString);
             connection.Open();
             return connection;
