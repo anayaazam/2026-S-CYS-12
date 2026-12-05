@@ -1,0 +1,26 @@
+# Build output (C# / .NET)
+bin/
+obj/
+.vs/
+*.user
+
+# IDE folders
+.idea/
+*.iml
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Local app data (SignBridge remember-me file)
+session.json
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
