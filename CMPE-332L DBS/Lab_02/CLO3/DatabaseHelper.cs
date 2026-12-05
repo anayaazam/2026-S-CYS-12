@@ -1,7 +1,6 @@
 using System;
 using System.Data;
 using MySql.Data.MySqlClient;
-
 namespace Lab2
 {
     public class DatabaseHelper
@@ -10,10 +9,8 @@ namespace Lab2
         private readonly string port = "3306";
         private readonly string databaseName = "Lab_02";
         private readonly string databaseUser = "root";
-        private readonly string databasePassword = "!UeT@123";
-
+        private readonly string databasePassword = "YOUR_PASSWORD";
         private DatabaseHelper() { }
-
         private static DatabaseHelper _instance;
         public static DatabaseHelper Instance
         {
@@ -24,20 +21,17 @@ namespace Lab2
                 return _instance;
             }
         }
-
         public string DatabaseName => databaseName;
         public string DatabaseUser => databaseUser;
 
         public MySqlConnection GetConnection()
         {
             string connectionString =
-                $"server=127.0.0.1;port=3306;user=root;database=Lab_02;password=!UeT@123;";
+                $"server=127.0.0.1;port=3306;user=root;database=Lab_02;password=YOU_PASSWORD;";
             var connection = new MySqlConnection(connectionString);
             connection.Open();
             return connection;
         }
-
-        // The caller must dispose the returned reader; disposing it also closes its connection.
         public MySqlDataReader GetData(string query, params MySqlParameter[] parameters)
         {
             var connection = GetConnection();
@@ -53,7 +47,6 @@ namespace Lab2
                 throw;
             }
         }
-
         public object GetScalar(string query, params MySqlParameter[] parameters)
         {
             using (var connection = GetConnection())
@@ -63,7 +56,6 @@ namespace Lab2
                 return command.ExecuteScalar();
             }
         }
-
         public int Update(string query, params MySqlParameter[] parameters)
         {
             using (var connection = GetConnection())
@@ -73,8 +65,6 @@ namespace Lab2
                 return command.ExecuteNonQuery();
             }
         }
-
-        // Runs all statements in one transaction: either every statement is saved or none is.
         public void UpdateInTransaction(params (string Query, MySqlParameter[] Parameters)[] statements)
         {
             using (var connection = GetConnection())
