@@ -34,19 +34,18 @@ Folder: `CMPE-111L AICT`
 
 ### CMPE-211L – Object Oriented Programming 
 
-- **Labs 1–7:** `.java` files, one folder per lab (`CMPE-211L OOP Lab_01` to `Lab_07`)
+- **Labs 1–7:** `.java` files, one folder per lab (`CMPE-211L OOP Lab_01` to `CMPE-211L OOP Lab_07`)
 - **Lab reports:** labs 4–7 and the Java tasks as `.pdf` (`CMPE-211L OOP Lab_Reports`)
 - **Java tasks:** 50 practice tasks (`CMPE-211L OOP Java_Tasks`)
 - **CEP (Pacman game):**complete game as .java and classes as .class
-- **Labs 9-10** `.java` files, one folder per lab (`CMPE-211L OOP Lab_09` to `Lab_10`)
+- **Labs 9-10** `.java` files, one folder per lab (`CMPE-211L OOP Lab_09` to `CMPE-211L OOP Lab_10`)
 
 ### CMPE-332L – Database Systems 
 
-- **Weeks 1–3:** ERD diagram, SQL scripts, C# programs, and `.pdf`/`.docx` reports
+- **Weeks 1–3:** ERD diagram, SQL scripts, C# programs, and `.pdf` reports
 - **Weeks 4–6:** SQL queries (`.txt`) and `.pdf` reports
 - **Week 7:** C# Program, Windows Report Designer, and SQL Scripts.
-- **Week 8-10:** SQL queries (`.txt`) and `.pdf` reports
-- **Project 1:**
+- **Week 8:** SQL queries (`.txt`) and `.pdf` reports
 - **Northwind sample database:** `Northwind.sql`
 
 Folder: `CMPE-332L DBS`
