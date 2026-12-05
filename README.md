@@ -37,7 +37,7 @@ Folder: `CMPE-111L AICT`
 - **Labs 1–7:** `.java` files, one folder per lab (`CMPE-211L OOP Lab_01` to `CMPE-211L OOP Lab_07`)
 - **Lab reports:** labs 4–7 and the Java tasks as `.pdf` (`CMPE-211L OOP Lab_Reports`)
 - **Java tasks:** 50 practice tasks (`CMPE-211L OOP Java_Tasks`)
-- **CEP (Pacman game):**complete game as .java and classes as .class
+- **CEP:**complete pacman game `CMPE-211L OOP CEP` as .java
 - **Labs 9-10** `.java` files, one folder per lab (`CMPE-211L OOP Lab_09` to `CMPE-211L OOP Lab_10`)
 
 ### CMPE-332L – Database Systems 
