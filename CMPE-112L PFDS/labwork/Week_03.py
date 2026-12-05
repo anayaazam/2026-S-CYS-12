@@ -76,6 +76,6 @@ print("Your credit hours are",total_credit_hours)
 print("Your grade points are",total_grade_points)
 if total_grade_points >0:
     GPA=(total_grade_points/total_credit_hours)
-print("Your GPA for this semester is ",GPA)
+    print("Your GPA for this semester is ",GPA)
 else:
     print("You have not earned any credits for this semester")
