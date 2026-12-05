@@ -27,7 +27,7 @@ namespace Lab2
         public MySqlConnection GetConnection()
         {
             string connectionString =
-                $"server=127.0.0.1;port=3306;user=root;database=Lab_02;password=!uET@123;";
+                $"server=127.0.0.1;port=3306;user=root;database=Lab_02;password=!UeT@123;";
             var connection = new MySqlConnection(connectionString);
             connection.Open();
             return connection;
