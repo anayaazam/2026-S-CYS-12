@@ -13,14 +13,13 @@ num2 = int(input("Enter value of 2nd number: "))
 
 def compare(num1, num2):
     return max(num1, num2)
-lambda max: max(num1, num2)
-    max = max(num1, num2)
-    print("The greater number is", max)
+    
+result = compare(num1,num2)
+print("The greater number is", result)
 
 for i in range(1, 15):
-    product = max * i
-    print(product)
-    i+=1
+    product = result * i
+    print(f"{result} x {i} = {product}")
 
 
 #Task 3 : Capital and Reverse
