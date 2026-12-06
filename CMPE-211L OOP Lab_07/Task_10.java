@@ -2,7 +2,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
-class Task_12 {
+class Task_10 {
     public static void main(String[] args) throws IOException {
         File myfile = new File("abc.txt");
         myfile.createNewFile();

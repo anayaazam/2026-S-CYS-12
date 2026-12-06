@@ -60,12 +60,12 @@ Folder: `CMPE-111L AICT`
 
 ### CMPE-332L – Database Systems 
 
-- **Weeks 1–3:** ERD diagram, SQL scripts, C# programs, and `.pdf` reports
-- **Weeks 4–6:** SQL queries (`.txt`) and `.pdf` reports
-- **Week 7:** C# Program, Windows Report Designer, and SQL Scripts.
-- **Week 8:** SQL queries (`.txt`) and `.pdf` reports
+- **Labs 1–3:** ERD diagram, SQL scripts, C# programs, and `.pdf` reports
+- **Labs 4–6:** SQL queries (`.txt`) and `.pdf` reports
+- **Labs 7:** C# Program, Windows Report Designer, and SQL Scripts.
+- **Lab 8:** SQL queries (`.txt`) and `.pdf` reports
 - **Northwind sample database:** `Northwind.sql`
-
+- **Labs 9–10:** SQL queries and scripts (.txt)
 Folder: `CMPE-332L DBS`
 
 ---
