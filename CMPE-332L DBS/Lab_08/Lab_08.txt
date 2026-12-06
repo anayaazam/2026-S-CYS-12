@@ -1,10 +1,9 @@
 -- QUERY 1:
-SET @employeeCount = (SELECT COUNT(*) 
-FROM employees);
+SET @employeeCount = (SELECT COUNT(*) FROM employees);
 SELECT @employeeCount AS TotalEmployees;
 ***
- 
- 
+
+
 -- QUERY 2:
 DROP PROCEDURE IF EXISTS CheckEmployeeAge;
 DELIMITER //
@@ -19,13 +18,13 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
--- Test with BirthYear for age 25
-CALL CheckEmployeeAge(YEAR(CURDATE()) - 25);
--- Test with BirthYear for age 16
-CALL CheckEmployeeAge(YEAR(CURDATE()) - 16);
+--  for age 24
+CALL CheckEmployeeAge(2001);
+--  for age 16
+CALL CheckEmployeeAge(YEAR(2009);
 ***
- 
- 
+
+
 -- QUERY 3:
 DROP PROCEDURE IF EXISTS ShowLocalVar;
 DELIMITER //
@@ -38,11 +37,9 @@ DELIMITER ;
 -- Execute the procedure
 CALL ShowLocalVar();
 ***
- 
- 
+
+
 -- QUERY 4:
-ALTER TABLE employees ADD COLUMN birth_date DATE;
-UPDATE employees SET birth_date = DATE_ADD('1965-03-15', INTERVAL id * 4 YEAR);
 SELECT
     id AS EmployeeID,
     first_name AS FirstName,
@@ -56,7 +53,7 @@ SELECT
 FROM employees;
 ***
  
- 
+
 -- QUERY 5:
 DROP PROCEDURE IF EXISTS AddProductUnits;
 DELIMITER //
@@ -74,12 +71,11 @@ BEGIN
     SET p_TotalStock = currentStock + p_ExtraUnits;
 END //
 DELIMITER ;
--- Example execution
 CALL AddProductUnits(3, 50, @newStock);
-SELECT @newStock AS CalculatedStock;
+SELECT @newStock AS CalculatedStock; 
 ***
  
- 
+
 -- QUERY 6:
 DROP PROCEDURE IF EXISTS OrderCategory;
 DELIMITER //
@@ -94,11 +90,11 @@ BEGIN
         END AS FreightCategory;
 END //
 DELIMITER ;
--- Example execution
-CALL OrderCategory(75.50);
+CALL OrderCategory(75.50);	
+CALL OrderCategory(100.00);
 ***
- 
- 
+
+
 -- QUERY 7:
 DROP PROCEDURE IF EXISTS ShowAllProducts;
 DELIMITER //
@@ -107,11 +103,10 @@ BEGIN
     SELECT * FROM products;
 END //
 DELIMITER ;
--- Execute the procedure
 CALL ShowAllProducts();
 ***
- 
- 
+
+
 -- QUERY 8:
 SELECT
     s.id AS ProductID,
@@ -131,8 +126,7 @@ FROM (
     GROUP BY p.id, p.product_name
 ) AS s;
 ***
- 
- 
+
 -- QUERY 9:
 DROP PROCEDURE IF EXISTS CustomerOrderCount;
 DELIMITER //
@@ -146,12 +140,11 @@ BEGIN
     WHERE customer_id = p_CustomerID;
 END //
 DELIMITER ;
--- Example execution
 CALL CustomerOrderCount(1, @orderCount);
-SELECT @orderCount AS TotalOrdersForCustomer;
-***
- 
- 
+SELECT @orderCount AS TotalOrdersForCustomer; 
+ ***
+
+
 -- QUERY 10:
 DROP PROCEDURE IF EXISTS ListEmployeeOrders;
 DELIMITER //
@@ -160,14 +153,11 @@ BEGIN
     DECLARE done INT DEFAULT FALSE;
     DECLARE v_OrderID INT;
     DECLARE v_OrderDate DATE;
-    -- Declare cursor to fetch orders
     DECLARE order_cursor CURSOR FOR
         SELECT id, order_date
         FROM orders
         WHERE employee_id = p_EmployeeID;
-    -- Declare handler for end of data
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
-    -- Create a temporary table to display multiple rows from a procedure loop
     DROP TEMPORARY TABLE IF EXISTS TempEmployeeOrders;
     CREATE TEMPORARY TABLE TempEmployeeOrders (OrderID INT, OrderDate DATE);
     OPEN order_cursor;
@@ -179,15 +169,13 @@ BEGIN
         INSERT INTO TempEmployeeOrders VALUES (v_OrderID, v_OrderDate);
     END LOOP;
     CLOSE order_cursor;
-    -- Display the results
     SELECT * FROM TempEmployeeOrders;
 END //
 DELIMITER ;
--- Example execution
 CALL ListEmployeeOrders(1);
 ***
- 
- 
+
+
 -- QUERY 11:
 DROP PROCEDURE IF EXISTS CustomerCategory;
 DELIMITER //
@@ -206,8 +194,6 @@ BEGIN
         END AS CustomerType;
 END //
 DELIMITER ;
--- Example execution
 CALL CustomerCategory(1);
 ***
  
-
