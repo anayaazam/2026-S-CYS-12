@@ -5,7 +5,7 @@ import java.util.Queue;
 import java.util.Scanner;
 public class PacmanGame {
     enum State { PLAYING, WIN, LOSS }
-    static void main() {
+    public static void main() {
         Scanner scanner = new Scanner(System.in);
         boolean keepPlaying = true;
         System.out.println("-----------------------------------");
@@ -110,6 +110,16 @@ public class PacmanGame {
                 keepPlaying = false;
                 System.out.println("Thank you for playing!");}}
         scanner.close();}}
+class Maze {
+    private final String[] layout;
+    public Maze(String[] layout) { this.layout = layout; }
+    public int getHeight() { return layout.length; }
+    public int getWidth() { return layout[0].length(); }
+    public char cellAt(int x, int y) { return layout[y].charAt(x); }
+    public boolean isWall(int x, int y) {
+        if (y < 0 || y >= layout.length || x < 0 || x >= layout[0].length()) {
+            return true;}
+        return layout[y].charAt(x) == '#';}}
 class Position {
     private int x;
     private int y;
@@ -214,48 +224,64 @@ class GameBoard {
     private final Pacman pacman;
     private final List<Ghost> ghosts;
     private final List<Food> foods;
-    private final String[] mazeLayout;
-    public GameBoard(Pacman pacman, List<Ghost> ghosts, List<Food> foods, String[] mazeLayout) {
+    private final Maze maze;
+
+    public GameBoard(Pacman pacman, List<Ghost> ghosts, List<Food> foods, Maze maze) {
         this.pacman = pacman;
         this.ghosts = ghosts;
         this.foods = foods;
-        this.mazeLayout = mazeLayout;}
-    public int getMazeHeight() { return mazeLayout.length; }
-    public int getMazeWidth() { return mazeLayout[0].length(); }
+        this.maze = maze;
+    }
+
+    public int getMazeHeight() { return maze.getHeight(); }
+    public int getMazeWidth() { return maze.getWidth(); }
     public void addFood(Food food) { foods.add(food); }
-    public boolean isWall(int x, int y) {
-        if (y < 0 || y >= mazeLayout.length || x < 0 || x >= mazeLayout[0].length()) {
-            return true;}return mazeLayout[y].charAt(x) == '#';}
+    public boolean isWall(int x, int y) { return maze.isWall(x, y); }
+
     public boolean isGhostAt(int x, int y) {
         for (Ghost g : ghosts) {
-            if (g.isAt(x, y)) return true;}return false;}
+            if (g.isAt(x, y)) return true;
+        }
+        return false;
+    }
+
     public Food getFoodAt(int x, int y) {
         for (Food f : foods) {
-            if (!f.isEaten() && f.isAt(x, y)) return f;}return null;}
+            if (!f.isEaten() && f.isAt(x, y)) return f;
+        }
+        return null;
+    }
+
     public boolean allFoodEaten() {
         for (Food f : foods) {
-            if (!f.isEaten()) return false;}return true;}
+            if (!f.isEaten()) return false;   }
+        return true;}
     public void moveGhostsSmart(Pacman pacman) {
-        for (Ghost g : ghosts) {g.moveSmart(pacman, this);}}
+        for (Ghost g : ghosts) { g.moveSmart(pacman, this); }}
     public void moveGhostsFrightened() {
-        for (Ghost g : ghosts) {g.moveRandom(this);}}
-    public void eatGhosts() {
-        for (Ghost g : ghosts) {g.getEaten();}}
+        for (Ghost g : ghosts) { g.moveRandom(this); }}
+    // Eats only the ghost(s) actually standing at (x, y), not every ghost on the board
+    public void eatGhostsAt(int x, int y) {
+        for (Ghost g : ghosts) {
+            if (g.isAt(x, y)) g.getEaten();}}
     public void updateGhostTimers() {
-        for (Ghost g : ghosts) {g.updateTimer();}}
+        for (Ghost g : ghosts) { g.updateTimer(); }}
     public void print() {
-        for (int y = 0; y < mazeLayout.length; y++) {
-            for (int x = 0; x < mazeLayout[y].length(); x++) {
-                char cell = mazeLayout[y].charAt(x);
+        for (int y = 0; y < maze.getHeight(); y++) {
+            for (int x = 0; x < maze.getWidth(); x++) {
+                char cell = maze.cellAt(x, y);
                 if (cell == '.' || cell == 'O') {
                     Food f = getFoodAt(x, y);
-                    if (f == null) {cell = ' ';}
-                    else if (f.isPowerPellet()) {cell = 'O';}
-                    else { cell = '.';}}
+                    if (f == null) { cell = ' '; }
+                    else if (f.isPowerPellet()) { cell = 'O'; }
+                    else { cell = '.'; }
+                }
                 boolean drawGhost = false;
                 for (Ghost g : ghosts) {
                     if (g.isVisible() && g.getX() == x && g.getY() == y) {
-                        drawGhost = true;break;}}
+                        drawGhost = true;
+                        break;
+                    }}
                 if (drawGhost) cell = 'G';
                 if (pacman.isAt(x, y)) cell = 'P';
                 System.out.print(cell + " ");}
