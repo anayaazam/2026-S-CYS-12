@@ -64,8 +64,8 @@ Folder: `CMPE-111L AICT`
 - **Labs 4–6:** SQL queries (`.txt`) and `.pdf` reports
 - **Labs 7:** C# Program, Windows Report Designer, and SQL Scripts.
 - **Lab 8:** SQL queries (`.txt`) and `.pdf` reports
-- **Northwind sample database:** `Northwind.sql`
-- **Labs 9–10:** SQL queries and scripts (.txt)
+- **Northwind_Setup:** `northwind.sql` and northwind_data.sql`
+- **Labs 9–10:** SQL queries (`.txt`)
 Folder: `CMPE-332L DBS`
 
 ---
