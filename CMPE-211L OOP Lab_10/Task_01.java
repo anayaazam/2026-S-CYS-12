@@ -48,6 +48,29 @@ class Products {
         System.out.println(p_Name + " :" + price + " x " +  quantity + " = " + (price * quantity));
     }
 }
+//        Product[] products = new Product[10];
+//        int count = 0;
+//        void addProduct(Product p) {
+//            products[count] = p;
+//            count++;
+//    }
+//      double getTotal() {
+//            double total = 0;
+//      for (int i = 0; i < count; i++) {
+//            total = total + (products[i].price * products[i].quantity);
+//        }
+//        return total;
+//    }
+//    void displayCart() {
+//        System.out.println("\n--- Shopping Cart ---");
+//        for (int i = 0; i < count; i++) {
+//            Product p = products[i];
+//            System.out.println(p.productName + " x " + p.quantity +
+//                    " = " + (p.price * p.quantity));
+//        }
+//        System.out.println("Total Bill: " + getTotal());
+//    }
+//}
 //cart
 class Task_01 {
     static void main(String[] args) {
