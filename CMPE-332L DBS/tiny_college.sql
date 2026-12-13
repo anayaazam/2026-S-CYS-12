@@ -1,236 +1,218 @@
-CREATE DATABASE  IF NOT EXISTS `tiny college` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
-USE `tiny college`;
--- MySQL dump 10.13  Distrib 8.0.36, for Linux (x86_64)
---
--- Host: localhost    Database: tiny college
--- ------------------------------------------------------
--- Server version	8.0.46-0ubuntu0.22.04.6
+-- Tiny College database (MySQL / MariaDB)
+-- Built from the completed Tiny College ERD (Figure 4.36)
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!50503 SET NAMES utf8 */;
-/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
-/*!40103 SET TIME_ZONE='+00:00' */;
-/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
-/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+DROP DATABASE IF EXISTS tiny_college;
+CREATE DATABASE tiny_college;
+USE tiny_college;
 
---
--- Table structure for table `Classes`
---
+-- ============================================================
+-- TABLES
+-- SCHOOL, DEPARTMENT and PROFESSOR reference each other, so their
+-- circular foreign keys are added with ALTER TABLE after all tables exist.
+-- ============================================================
 
-DROP TABLE IF EXISTS `Classes`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `Classes` (
-  `class_id` int NOT NULL AUTO_INCREMENT,
-  `course_id` int NOT NULL,
-  `professor_id` int NOT NULL,
-  `semester` varchar(20) NOT NULL,
-  `room_number` varchar(20) DEFAULT NULL,
-  PRIMARY KEY (`class_id`),
-  KEY `course_id` (`course_id`),
-  KEY `professor_id` (`professor_id`),
-  CONSTRAINT `Classes_ibfk_1` FOREIGN KEY (`course_id`) REFERENCES `Courses` (`course_id`),
-  CONSTRAINT `Classes_ibfk_2` FOREIGN KEY (`professor_id`) REFERENCES `Professors` (`professor_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+CREATE TABLE SCHOOL (
+    SCHOOL_CODE  VARCHAR(10)  PRIMARY KEY,
+    SCHOOL_NAME  VARCHAR(60)  NOT NULL,
+    PROF_NUM     INT          UNIQUE          -- dean (1:1 "is dean of")
+);
 
---
--- Dumping data for table `Classes`
---
+CREATE TABLE DEPARTMENT (
+    DEPT_CODE    VARCHAR(10)  PRIMARY KEY,
+    DEPT_NAME    VARCHAR(60)  NOT NULL,
+    SCHOOL_CODE  VARCHAR(10)  NOT NULL,
+    PROF_NUM     INT          UNIQUE          -- chair (1:1 "chairs")
+);
 
-LOCK TABLES `Classes` WRITE;
-/*!40000 ALTER TABLE `Classes` DISABLE KEYS */;
-INSERT INTO `Classes` VALUES (1,1,1,'Fall 2024','A101'),(2,2,2,'Fall 2024','B202'),(3,3,3,'Fall 2024','C303'),(4,4,4,'Fall 2024','D404'),(5,1,2,'Spring 2025','A101');
-/*!40000 ALTER TABLE `Classes` ENABLE KEYS */;
-UNLOCK TABLES;
+CREATE TABLE PROFESSOR (
+    PROF_NUM        INT          PRIMARY KEY,
+    DEPT_CODE       VARCHAR(10)  NOT NULL,
+    PROF_SPECIALTY  VARCHAR(40),
+    PROF_RANK       VARCHAR(30),
+    PROF_LNAME      VARCHAR(30)  NOT NULL,
+    PROF_FNAME      VARCHAR(30)  NOT NULL,
+    PROF_INITIAL    CHAR(1),
+    PROF_EMAIL      VARCHAR(60)
+);
 
---
--- Table structure for table `Courses`
---
+CREATE TABLE COURSE (
+    CRS_CODE         VARCHAR(10)  PRIMARY KEY,
+    DEPT_CODE        VARCHAR(10)  NOT NULL,
+    CRS_TITLE        VARCHAR(60)  NOT NULL,
+    CRS_DESCRIPTION  VARCHAR(200),
+    CRS_CREDITS      INT          NOT NULL,
+    FOREIGN KEY (DEPT_CODE) REFERENCES DEPARTMENT (DEPT_CODE)
+);
 
-DROP TABLE IF EXISTS `Courses`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `Courses` (
-  `course_id` int NOT NULL AUTO_INCREMENT,
-  `course_name` varchar(100) NOT NULL,
-  `course_code` varchar(10) NOT NULL,
-  `dept_id` int NOT NULL,
-  PRIMARY KEY (`course_id`),
-  KEY `dept_id` (`dept_id`),
-  CONSTRAINT `Courses_ibfk_1` FOREIGN KEY (`dept_id`) REFERENCES `Departments` (`dept_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+CREATE TABLE BUILDING (
+    BLDG_CODE      VARCHAR(10)  PRIMARY KEY,
+    BLDG_NAME      VARCHAR(40)  NOT NULL,
+    BLDG_LOCATION  VARCHAR(60)
+);
 
---
--- Dumping data for table `Courses`
---
+CREATE TABLE ROOM (
+    ROOM_CODE  VARCHAR(10)  PRIMARY KEY,
+    ROOM_TYPE  VARCHAR(30),
+    BLDG_CODE  VARCHAR(10)  NOT NULL,
+    FOREIGN KEY (BLDG_CODE) REFERENCES BUILDING (BLDG_CODE)
+);
 
-LOCK TABLES `Courses` WRITE;
-/*!40000 ALTER TABLE `Courses` DISABLE KEYS */;
-INSERT INTO `Courses` VALUES (1,'Intro to Programming','CS101',1),(2,'Data Structures','CS201',1),(3,'Circuit Analysis','EE101',2),(4,'Financial Accounting','ACC101',3);
-/*!40000 ALTER TABLE `Courses` ENABLE KEYS */;
-UNLOCK TABLES;
+CREATE TABLE CLASS (
+    CLASS_CODE     INT          PRIMARY KEY,
+    CLASS_SECTION  INT          NOT NULL,
+    CLASS_TIME     VARCHAR(30),
+    CRS_CODE       VARCHAR(10)  NOT NULL,
+    PROF_NUM       INT          NOT NULL,
+    ROOM_CODE      VARCHAR(10)  NOT NULL,
+    FOREIGN KEY (CRS_CODE)  REFERENCES COURSE (CRS_CODE),
+    FOREIGN KEY (PROF_NUM)  REFERENCES PROFESSOR (PROF_NUM),
+    FOREIGN KEY (ROOM_CODE) REFERENCES ROOM (ROOM_CODE)
+);
 
---
--- Table structure for table `Departments`
---
+CREATE TABLE STUDENT (
+    STU_NUM      INT          PRIMARY KEY,
+    DEPT_CODE    VARCHAR(10)  NOT NULL,       -- major
+    STU_LNAME    VARCHAR(30)  NOT NULL,
+    STU_FNAME    VARCHAR(30)  NOT NULL,
+    STU_INITIAL  CHAR(1),
+    STU_EMAIL    VARCHAR(60),
+    PROF_NUM     INT,                         -- advisor
+    FOREIGN KEY (DEPT_CODE) REFERENCES DEPARTMENT (DEPT_CODE),
+    FOREIGN KEY (PROF_NUM)  REFERENCES PROFESSOR (PROF_NUM)
+);
 
-DROP TABLE IF EXISTS `Departments`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `Departments` (
-  `dept_id` int NOT NULL AUTO_INCREMENT,
-  `dept_name` varchar(100) NOT NULL,
-  `school_id` int NOT NULL,
-  PRIMARY KEY (`dept_id`),
-  KEY `school_id` (`school_id`),
-  CONSTRAINT `Departments_ibfk_1` FOREIGN KEY (`school_id`) REFERENCES `Schools` (`school_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+-- Composite entity for the M:N "STUDENT enrolls in CLASS"
+CREATE TABLE ENROLL (
+    CLASS_CODE    INT   NOT NULL,
+    STU_NUM       INT   NOT NULL,
+    ENROLL_DATE   DATE  NOT NULL,
+    ENROLL_GRADE  VARCHAR(2),
+    PRIMARY KEY (CLASS_CODE, STU_NUM),
+    FOREIGN KEY (CLASS_CODE) REFERENCES CLASS (CLASS_CODE),
+    FOREIGN KEY (STU_NUM)    REFERENCES STUDENT (STU_NUM)
+);
 
---
--- Dumping data for table `Departments`
---
+-- Circular foreign keys
+ALTER TABLE SCHOOL
+    ADD CONSTRAINT fk_school_dean
+    FOREIGN KEY (PROF_NUM) REFERENCES PROFESSOR (PROF_NUM);
 
-LOCK TABLES `Departments` WRITE;
-/*!40000 ALTER TABLE `Departments` DISABLE KEYS */;
-INSERT INTO `Departments` VALUES (1,'Computer Science',1),(2,'Electrical Engineering',1),(3,'Accounting',2);
-/*!40000 ALTER TABLE `Departments` ENABLE KEYS */;
-UNLOCK TABLES;
+ALTER TABLE DEPARTMENT
+    ADD CONSTRAINT fk_dept_school
+    FOREIGN KEY (SCHOOL_CODE) REFERENCES SCHOOL (SCHOOL_CODE);
 
---
--- Table structure for table `Enrollments`
---
+ALTER TABLE DEPARTMENT
+    ADD CONSTRAINT fk_dept_chair
+    FOREIGN KEY (PROF_NUM) REFERENCES PROFESSOR (PROF_NUM);
 
-DROP TABLE IF EXISTS `Enrollments`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `Enrollments` (
-  `enrollment_id` int NOT NULL AUTO_INCREMENT,
-  `student_id` int NOT NULL,
-  `class_id` int NOT NULL,
-  `grade` varchar(2) DEFAULT NULL,
-  PRIMARY KEY (`enrollment_id`),
-  UNIQUE KEY `student_id` (`student_id`,`class_id`),
-  KEY `class_id` (`class_id`),
-  CONSTRAINT `Enrollments_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `Students` (`student_id`),
-  CONSTRAINT `Enrollments_ibfk_2` FOREIGN KEY (`class_id`) REFERENCES `Classes` (`class_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+ALTER TABLE PROFESSOR
+    ADD CONSTRAINT fk_prof_dept
+    FOREIGN KEY (DEPT_CODE) REFERENCES DEPARTMENT (DEPT_CODE);
 
---
--- Dumping data for table `Enrollments`
---
+-- ============================================================
+-- SAMPLE DATA
+-- Order matters: deans and chairs are set after professors exist.
+-- ============================================================
 
-LOCK TABLES `Enrollments` WRITE;
-/*!40000 ALTER TABLE `Enrollments` DISABLE KEYS */;
-INSERT INTO `Enrollments` VALUES (1,1,1,'A'),(2,1,2,'B'),(3,2,1,'B'),(4,2,3,'A'),(5,3,3,'A'),(6,4,4,'A');
-/*!40000 ALTER TABLE `Enrollments` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO SCHOOL (SCHOOL_CODE, SCHOOL_NAME, PROF_NUM) VALUES
+('BUS', 'School of Business Administration', NULL),
+('ASC', 'School of Arts and Sciences', NULL);
 
---
--- Table structure for table `Professors`
---
+INSERT INTO DEPARTMENT (DEPT_CODE, DEPT_NAME, SCHOOL_CODE, PROF_NUM) VALUES
+('ACCT', 'Accounting', 'BUS', NULL),
+('CIS',  'Computer Information Systems', 'BUS', NULL),
+('MATH', 'Mathematics', 'ASC', NULL),
+('ENG',  'English', 'ASC', NULL);
 
-DROP TABLE IF EXISTS `Professors`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `Professors` (
-  `professor_id` int NOT NULL AUTO_INCREMENT,
-  `first_name` varchar(50) NOT NULL,
-  `last_name` varchar(50) NOT NULL,
-  `dept_id` int NOT NULL,
-  PRIMARY KEY (`professor_id`),
-  KEY `dept_id` (`dept_id`),
-  CONSTRAINT `Professors_ibfk_1` FOREIGN KEY (`dept_id`) REFERENCES `Departments` (`dept_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+INSERT INTO PROFESSOR
+(PROF_NUM, DEPT_CODE, PROF_SPECIALTY, PROF_RANK, PROF_LNAME, PROF_FNAME, PROF_INITIAL, PROF_EMAIL) VALUES
+(100, 'ACCT', 'Auditing',        'Professor',           'Whitfield', 'Daniel', 'R',  'dwhitfield@tinycollege.edu'),
+(101, 'ACCT', 'Tax Accounting',  'Associate Professor', 'Reyes',     'Maria',  'L',  'mreyes@tinycollege.edu'),
+(102, 'CIS',  'Databases',       'Professor',           'Chen',      'Wei',    NULL, 'wchen@tinycollege.edu'),
+(103, 'CIS',  'Networking',      'Assistant Professor', 'Okafor',    'Ngozi',  'A',  'nokafor@tinycollege.edu'),
+(104, 'MATH', 'Statistics',      'Professor',           'Hartman',   'Elise',  'J',  'ehartman@tinycollege.edu'),
+(105, 'MATH', 'Algebra',         'Associate Professor', 'Nair',      'Arjun',  'K',  'anair@tinycollege.edu'),
+(106, 'ENG',  'Literature',      'Professor',           'Brooks',    'Tessa',  'M',  'tbrooks@tinycollege.edu');
 
---
--- Dumping data for table `Professors`
---
+-- Deans (1:1 with school)
+UPDATE SCHOOL SET PROF_NUM = 100 WHERE SCHOOL_CODE = 'BUS';
+UPDATE SCHOOL SET PROF_NUM = 104 WHERE SCHOOL_CODE = 'ASC';
 
-LOCK TABLES `Professors` WRITE;
-/*!40000 ALTER TABLE `Professors` DISABLE KEYS */;
-INSERT INTO `Professors` VALUES (1,'Alan','Turing',1),(2,'Grace','Hopper',1),(3,'Nikola','Tesla',2),(4,'Adam','Smith',3);
-/*!40000 ALTER TABLE `Professors` ENABLE KEYS */;
-UNLOCK TABLES;
+-- Chairs (1:1 with department)
+UPDATE DEPARTMENT SET PROF_NUM = 101 WHERE DEPT_CODE = 'ACCT';
+UPDATE DEPARTMENT SET PROF_NUM = 102 WHERE DEPT_CODE = 'CIS';
+UPDATE DEPARTMENT SET PROF_NUM = 105 WHERE DEPT_CODE = 'MATH';
+UPDATE DEPARTMENT SET PROF_NUM = 106 WHERE DEPT_CODE = 'ENG';
 
---
--- Table structure for table `Schools`
---
+INSERT INTO COURSE (CRS_CODE, DEPT_CODE, CRS_TITLE, CRS_DESCRIPTION, CRS_CREDITS) VALUES
+('ACCT-211', 'ACCT', 'Accounting I',            'Introduction to financial accounting', 3),
+('ACCT-212', 'ACCT', 'Accounting II',           'Managerial accounting basics', 3),
+('CIS-220',  'CIS',  'Introduction to Databases', 'Relational model, ER design and SQL', 4),
+('CIS-420',  'CIS',  'Computer Networks',       'Protocols, routing and network security', 4),
+('MATH-111', 'MATH', 'Introductory Statistics', 'Descriptive statistics and probability', 3),
+('MATH-243', 'MATH', 'Calculus I',              'Limits, derivatives and integrals', 4),
+('ENG-114',  'ENG',  'English Composition',     'Academic writing and research', 3);
 
-DROP TABLE IF EXISTS `Schools`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `Schools` (
-  `school_id` int NOT NULL AUTO_INCREMENT,
-  `school_name` varchar(100) NOT NULL,
-  PRIMARY KEY (`school_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+INSERT INTO BUILDING (BLDG_CODE, BLDG_NAME, BLDG_LOCATION) VALUES
+('BH', 'Business Hall',   'North Campus'),
+('SC', 'Science Center',  'East Campus');
 
---
--- Dumping data for table `Schools`
---
+INSERT INTO ROOM (ROOM_CODE, ROOM_TYPE, BLDG_CODE) VALUES
+('BH-104', 'Classroom',    'BH'),
+('BH-220', 'Computer Lab', 'BH'),
+('SC-301', 'Classroom',    'SC'),
+('SC-115', 'Lecture Hall', 'SC');
 
-LOCK TABLES `Schools` WRITE;
-/*!40000 ALTER TABLE `Schools` DISABLE KEYS */;
-INSERT INTO `Schools` VALUES (1,'School of Engineering'),(2,'School of Business');
-/*!40000 ALTER TABLE `Schools` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO CLASS (CLASS_CODE, CLASS_SECTION, CLASS_TIME, CRS_CODE, PROF_NUM, ROOM_CODE) VALUES
+(10010, 1, 'MWF 08:00-08:50', 'ACCT-211', 101, 'BH-104'),
+(10011, 2, 'MWF 09:00-09:50', 'ACCT-211', 101, 'BH-104'),
+(10012, 1, 'TTh 10:30-11:45', 'ACCT-212', 100, 'BH-104'),
+(10013, 1, 'MWF 10:00-10:50', 'CIS-220',  102, 'BH-220'),
+(10014, 2, 'TTh 13:00-14:15', 'CIS-220',  102, 'BH-220'),
+(10015, 1, 'TTh 09:00-10:15', 'CIS-420',  103, 'BH-220'),
+(10016, 1, 'MWF 11:00-11:50', 'MATH-111', 104, 'SC-301'),
+(10017, 1, 'TTh 14:30-15:45', 'MATH-243', 105, 'SC-301'),
+(10018, 1, 'MWF 13:00-13:50', 'ENG-114',  106, 'SC-115');
 
---
--- Table structure for table `Students`
---
+INSERT INTO STUDENT (STU_NUM, DEPT_CODE, STU_LNAME, STU_FNAME, STU_INITIAL, STU_EMAIL, PROF_NUM) VALUES
+(1001, 'ACCT', 'Kim',    'Soo-Jin', 'H',  'skim@student.tinycollege.edu',    101),
+(1002, 'CIS',  'Singh',  'Priya',   NULL, 'psingh@student.tinycollege.edu',  102),
+(1003, 'CIS',  'Garcia', 'Mateo',   'J',  'mgarcia@student.tinycollege.edu', 103),
+(1004, 'ACCT', 'Nguyen', 'Linh',    'T',  'lnguyen@student.tinycollege.edu', 100),
+(1005, 'MATH', 'Okoye',  'Chidi',   NULL, 'cokoye@student.tinycollege.edu',  105),
+(1006, 'MATH', 'Patel',  'Anika',   'S',  'apatel@student.tinycollege.edu',  104),
+(1007, 'ENG',  'Lopez',  'Sofia',   'R',  'slopez@student.tinycollege.edu',  106),
+(1008, 'CIS',  'Rossi',  'Luca',    'D',  'lrossi@student.tinycollege.edu',  102);
 
-DROP TABLE IF EXISTS `Students`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `Students` (
-  `student_id` int NOT NULL AUTO_INCREMENT,
-  `first_name` varchar(50) NOT NULL,
-  `last_name` varchar(50) NOT NULL,
-  `dept_id` int NOT NULL,
-  `advisor_id` int DEFAULT NULL,
-  PRIMARY KEY (`student_id`),
-  KEY `dept_id` (`dept_id`),
-  KEY `advisor_id` (`advisor_id`),
-  CONSTRAINT `Students_ibfk_1` FOREIGN KEY (`dept_id`) REFERENCES `Departments` (`dept_id`),
-  CONSTRAINT `Students_ibfk_2` FOREIGN KEY (`advisor_id`) REFERENCES `Professors` (`professor_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+INSERT INTO ENROLL (CLASS_CODE, STU_NUM, ENROLL_DATE, ENROLL_GRADE) VALUES
+(10010, 1001, '2026-08-24', 'A'),
+(10012, 1001, '2026-08-24', 'B+'),
+(10018, 1001, '2026-08-25', 'A-'),
+(10011, 1004, '2026-08-24', 'B'),
+(10012, 1004, '2026-08-24', 'B'),
+(10013, 1002, '2026-08-25', 'A'),
+(10015, 1002, '2026-08-25', NULL),
+(10014, 1003, '2026-08-26', 'C+'),
+(10015, 1003, '2026-08-26', NULL),
+(10013, 1008, '2026-08-26', 'B+'),
+(10016, 1005, '2026-08-27', 'A'),
+(10017, 1005, '2026-08-27', NULL),
+(10016, 1006, '2026-08-27', 'B'),
+(10018, 1007, '2026-08-28', 'A');
 
---
--- Dumping data for table `Students`
---
+-- ============================================================
+-- QUICK CHECKS (optional)
+-- ============================================================
 
-LOCK TABLES `Students` WRITE;
-/*!40000 ALTER TABLE `Students` DISABLE KEYS */;
-INSERT INTO `Students` VALUES (1,'Alice','Smith',1,1),(2,'Bob','Jones',1,2),(3,'Charlie','Brown',2,3),(4,'Diana','Prince',3,4);
-/*!40000 ALTER TABLE `Students` ENABLE KEYS */;
-UNLOCK TABLES;
+-- Students with their major and advisor
+-- SELECT s.STU_NUM, s.STU_LNAME, d.DEPT_NAME, p.PROF_LNAME AS ADVISOR
+-- FROM STUDENT s
+-- JOIN DEPARTMENT d ON s.DEPT_CODE = d.DEPT_CODE
+-- JOIN PROFESSOR p ON s.PROF_NUM = p.PROF_NUM;
 
---
--- Dumping events for database 'tiny college'
---
-
---
--- Dumping routines for database 'tiny college'
---
-/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
-
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
--- Dump completed on 2026-12-12 22:08:37
+-- Class schedule
+-- SELECT cl.CLASS_CODE, c.CRS_TITLE, cl.CLASS_SECTION, cl.CLASS_TIME,
+--        p.PROF_LNAME, cl.ROOM_CODE
+-- FROM CLASS cl
+-- JOIN COURSE c ON cl.CRS_CODE = c.CRS_CODE
+-- JOIN PROFESSOR p ON cl.PROF_NUM = p.PROF_NUM;
