@@ -6,7 +6,7 @@ namespace DB_Lab07
 {
     public static class ReportRepository
     {
-        private const string ConnectionString = "server=localhost;port=3306;user=anaya;password=!UeT2123;database=company;";
+        private const string ConnectionString = "server=localhost;port=3306;user=anaya;password=!UeT@123;database=company;";
         // Task 1: Product Name, Unit Price, Quantity Per Unit from Products.
         public static List<ProductData> GetProducts()
         {
