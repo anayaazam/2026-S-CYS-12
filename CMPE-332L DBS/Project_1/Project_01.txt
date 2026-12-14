@@ -1,0 +1,133 @@
+-- QUERY 01:
+SELECT 
+  venue_name, 
+  venue_capacity
+FROM `bigquery-public-data.ncaa_basketball.mbb_teams`
+WHERE market = 'Stanford'
+***
+
+
+-- QUERY 02:
+SELECT COUNT(*) AS games_at_stanford
+FROM `bigquery-public-data.ncaa_basketball.mbb_games_sr` g
+JOIN `bigquery-public-data.ncaa_basketball.mbb_teams` t
+  ON g.venue_id = t.venue_id
+WHERE t.market = 'Stanford'
+  AND g.season = 2013
+***
+
+
+-- QUERY 03:
+SELECT market, color AS Color
+FROM `bigquery-public-data.ncaa_basketball.team_colors`
+WHERE UPPER(color) LIKE '#FF____'
+ORDER BY market
+***
+
+
+-- QUERY 04:
+SELECT
+  COUNT(*) AS number,
+  ROUND(AVG(h_points), 2) AS avg_stanford,
+  ROUND(AVG(a_points), 2) AS avg_opponent
+FROM `bigquery-public-data.ncaa_basketball.mbb_games_sr`
+WHERE h_market = 'Stanford'
+  AND season BETWEEN 2013 AND 2017
+  AND h_points > a_points
+***
+
+
+-- QUERY 05:
+SELECT COUNT(DISTINCT p.player_id) AS num_players
+FROM `bigquery-public-data.ncaa_basketball.mbb_players_games_sr` p
+JOIN `bigquery-public-data.ncaa_basketball.mbb_teams` t
+  ON p.team_id = t.id
+WHERE p.birthplace_city = t.venue_city
+  AND p.birthplace_state = t.venue_state
+***
+
+
+-- QUERY 06:
+SELECT
+  win_name, lose_name, win_pts, lose_pts,
+  win_pts - lose_pts AS Margin
+FROM `bigquery-public-data.ncaa_basketball.mbb_historical_tournament_games`
+ORDER BY Margin DESC
+LIMIT 1
+***
+
+
+-- QUERY 07:
+SELECT
+  ROUND(100 * COUNTIF(win_seed > lose_seed) / COUNT(*), 2) AS upset_percentage
+FROM `bigquery-public-data.ncaa_basketball.mbb_historical_tournament_games`
+***
+
+
+-- QUERY 08:
+SELECT
+  a.name AS teamA,
+  b.name AS teamB,
+  a.venue_state AS State
+FROM `bigquery-public-data.ncaa_basketball.mbb_teams` a
+JOIN `bigquery-public-data.ncaa_basketball.team_colors` ca ON a.id = ca.id
+JOIN `bigquery-public-data.ncaa_basketball.mbb_teams` b
+  ON a.venue_state = b.venue_state AND a.name < b.name
+JOIN `bigquery-public-data.ncaa_basketball.team_colors` cb ON b.id = cb.id
+WHERE ca.color = cb.color
+ORDER BY teamA, teamB
+***
+
+
+-- QUERY 09:
+SELECT
+  birthplace_city AS city,
+  birthplace_state AS state,
+  birthplace_country AS country,
+  SUM(points) AS total_points
+FROM `bigquery-public-data.ncaa_basketball.mbb_players_games_sr`
+WHERE team_market = 'Stanford'
+  AND season BETWEEN 2013 AND 2017
+  AND birthplace_city IS NOT NULL
+GROUP BY city, state, country
+ORDER BY total_points DESC
+LIMIT 3
+***
+
+
+-- QUERY 10:
+SELECT
+  team_market,
+  COUNT(DISTINCT player_id) AS num_players
+FROM (
+  SELECT
+    team_market,
+    player_id,
+    game_id
+  FROM `bigquery-public-data.ncaa_basketball.mbb_pbp_sr`
+  WHERE season >= 2013
+    AND period = 1
+  GROUP BY team_market, player_id, game_id
+  HAVING SUM(points_scored) >= 15
+)
+GROUP BY team_market
+HAVING COUNT(DISTINCT player_id) > 5
+ORDER BY num_players DESC, team_market ASC
+LIMIT 5
+***
+
+
+-- QUERY 11:
+SELECT s.market AS top_market, COUNT(*) AS top_performer_count
+FROM `bigquery-public-data.ncaa_basketball.mbb_historical_teams_seasons` s
+JOIN (
+  SELECT season, MAX(wins) AS mw
+  FROM `bigquery-public-data.ncaa_basketball.mbb_historical_teams_seasons`
+  WHERE season BETWEEN 1900 AND 2000
+  GROUP BY season
+) m ON s.season = m.season AND s.wins = m.mw
+WHERE s.market IS NOT NULL
+GROUP BY s.market
+ORDER BY top_performer_count DESC, s.market ASC
+LIMIT 5
+***
