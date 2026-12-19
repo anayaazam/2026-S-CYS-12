@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.vscode/
+config.properties
+*.log
+.DS_Store
+db/data/
