@@ -19,9 +19,10 @@
 │   ├── reports/                  Lab reports (.pdf)
 │   ├── cea/                      ECAT engine
 │   └── sem_project/              SignBridge (has its own README)
-├── CMPE-211L OOP Lab_01 … Lab_10 Java lab programs (no Lab_08 folder)
+├── CMPE-211L OOP Lab_01 … Lab_12 Java lab programs (no Lab_08 folder)
 ├── CMPE-211L OOP Lab_Reports/    Lab reports (.pdf)
 ├── CMPE-211L OOP Java_Tasks/     50 practice tasks
+├── CMPE-211L OOP Final_Project/  cosmos
 ├── CMPE-211L OOP CEP/            Pacman game and report
 └── CMPE-332L DBS/                SQL, C# and reports
 ```
@@ -53,11 +54,12 @@ Folder: `CMPE-111L AICT`
 ### CMPE-211L – Object Oriented Programming 
 
 - **Labs 1–7:** `.java` files, one folder per lab (`CMPE-211L OOP Lab_01` to `CMPE-211L OOP Lab_07`)
-- **Labs 9-10** `.java` files, one folder per lab (`CMPE-211L OOP Lab_09` to `CMPE-211L OOP Lab_10`)
+- **Labs 9-12** `.java` files, one folder per lab (`CMPE-211L OOP Lab_09` to `CMPE-211L OOP Lab_12`)
 report `CEP_Report.pdf
 - **Java tasks:** 50 practice tasks (`CMPE-211L OOP Java_Tasks`)
 - **Lab reports:** labs 4–7 and the Java tasks as `.pdf` (`CMPE-211L OOP Lab_Reports`)
 - **CEP:** complete pacman game `CMPE-211L OOP CEP` as .java with the 
+- **Final Project**: cosmos:a sky observer"s log book and astro club app
 `
 
 
@@ -87,6 +89,7 @@ Folder: `CMPE-332L DBS`
 
 - Python 3.10 or newer
 - JDK 17 or newer
+- Maven
 - MySQL 8 and MySQL Workbench
 - Visual Studio (C# labs)
 
