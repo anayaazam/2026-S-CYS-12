@@ -13,8 +13,8 @@ WHERE first_name LIKE '%A%' AND first_name NOT LIKE 'A%';
 
 -- QUERY 3
 SELECT company 
-FROM suppliers O
-RDER BY company ASC;
+FROM suppliers 
+ORDER BY company ASC;
 ***
 
 

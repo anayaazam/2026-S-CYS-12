@@ -7,9 +7,9 @@ namespace Lab2
     {
         private readonly string serverName = "127.0.0.1";
         private readonly string port = "3306";
-        private readonly string databaseName = "Lab_02";
-        private readonly string databaseUser = "root";
-        private readonly string databasePassword = "YOUR_PASSWORD";
+        private readonly string databaseName = "lab_02";
+        private readonly string databaseUser = "anaya";
+        private readonly string databasePassword = "!UeT@123";
         private DatabaseHelper() { }
         private static DatabaseHelper _instance;
         public static DatabaseHelper Instance
